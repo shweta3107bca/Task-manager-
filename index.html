@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>Full stack user Manager</title>
+    <style>
+        body { font-family: Arial, sans-sertif; text-align: center; padding: 50px; background-color: #f4f4f9;}
+        .container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: inline-block; }
+        input { padding: 10px; width: 250px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        </style>
+</head>
+<body>
+
+     <div class="container">
+        <h2>Full stack task manager</h2>
+        <!--input box-->
+        <input type="text" id="taskinput" placeholder="shweta">
+        <br>
+        <!-- submit button -->
+        <button onclick="saveData()">send to Backend</button>
+     </div>
+
+     <script>
+         async function saveData() {
+            let name = document.getElementById("taskinput").value;
+
+            if (!name) {
+                alert("please enter something!");
+                return;
+            }
+
+            try {
+                // connecting to your FastAPI Backend
+                const response = await fetch("http://127.0.0" + name,{
+                    method: "POST"
+                })
+                const result = await response.json();
+                
+                // show server response
+                alert(result.message);
+                document.getElementById("taskinput").value = "";
+            } catch (error) {
+                alert("backend server is not running!");
+            }
+         }
+     </script>
+</body>
+</html>
